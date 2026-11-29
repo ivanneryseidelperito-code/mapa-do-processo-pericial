@@ -5,7 +5,7 @@ Uso: python3 gerar_proposta.py dados.json saida.docx [--modelo caminho.docx]
 
 Campos do JSON (ver exemplo_dados.json):
   juizo, cidade, processo, parte1_qualif, parte1_nome, parte2_qualif, parte2_nome,
-  cpf, id_nomeacao, objeto, data (opcional; padrão = hoje),
+  cpf, id_nomeacao (inicia por 'Id. ' no PJe ou 'Evento ' no eproc), objeto, data (opcional; padrão = hoje),
   vh {valor, fonte_nome, fonte_url, nota}         -> obrigatórios valor, fonte_nome, fonte_url
   etapas [{descricao, horas, atividades}]          -> um parágrafo de planejamento e uma linha do quadro por etapa
   prazo_dias (prazo estimado para o laudo, em dias)
@@ -111,6 +111,8 @@ def main():
     if len(fatores) < 2 or any(not (f.get("titulo") and f.get("descricao")) for f in fatores):
         sys.exit("ERRO: informe ao menos 2 fatores de complexidade do caso concreto (campo fatores: titulo e descricao).")
     mp = bool(dados.get("pedido_mp"))
+    if not re.match(r"^(Id\. |Evento )", dados.get("id_nomeacao", "")):
+        sys.exit("ERRO: id_nomeacao deve iniciar por 'Id. ' (PJe) ou 'Evento ' (eproc), conforme a referência usada nos autos.")
 
     mapa = {
         "JUIZO": dados["juizo"], "CIDADE": dados["cidade"], "PROCESSO": dados["processo"],
