@@ -118,7 +118,7 @@ def main():
         "JUIZO": dados["juizo"], "CIDADE": dados["cidade"], "PROCESSO": dados["processo"],
         "PARTE1_QUALIF": dados.get("parte1_qualif", "Autor:"), "PARTE1_NOME": dados["parte1_nome"],
         "PARTE2_QUALIF": dados.get("parte2_qualif", "Réu:"), "PARTE2_NOME": dados["parte2_nome"],
-        "CPF": dados.get("cpf") or "[CPF]", "ID_NOMEACAO": dados["id_nomeacao"], "OBJETO": dados["objeto"],
+        "CPF": dados.get("cpf") or "[CPF]", "ID_NOMEACAO": ("de " if dados["id_nomeacao"].startswith("Id.") else "do ") + dados["id_nomeacao"], "OBJETO": dados["objeto"],
         "FONTE_VH_NOME": vh["fonte_nome"], "FONTE_VH_URL": vh["fonte_url"],
         "NOTA_VH": " " + (vh.get("nota") or f"Valor da hora técnica adotado: {brl(VH)}, conforme {vh['fonte_nome']} ({vh['fonte_url']})."),
         "TOTAL": brl(total), "TOTAL_TAB": brl(total), "TOTAL_EXTENSO": extenso(total),

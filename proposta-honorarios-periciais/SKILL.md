@@ -29,7 +29,7 @@ Cláusulas fixas do modelo (não repetir no JSON): currículo e contatos (CPC 46
 Dimensionamento: nº de folhas, quesitos (juízo/autor/réu), meses do período, contratos/competências, documentos faltantes, diligências externas, justiça gratuita.
 
 ### 2-A. Referência às peças dos autos
-Seguir a referência usada pelo sistema dos autos, sem misturar: PJe (peças com Id.) → "Id. 123456789"; eproc (peças por evento) → "Evento 39, DEC1" — nunca "Id." em autos do eproc nem "Evento" em autos do PJe. Vale para `id_nomeacao`, `resp_custeio`, `fatores`, `atividades` e qualquer menção a peças. O modelo não antepõe "Id."; o script exige `id_nomeacao` iniciado por "Id. " ou "Evento ".
+Seguir a referência usada pelo sistema dos autos, sem misturar: PJe (peças com Id.) → "Id. 123456789"; eproc (peças por evento) → "Evento 39, DEC1" — nunca "Id." em autos do eproc nem "Evento" em autos do PJe. Vale para `id_nomeacao`, `resp_custeio`, `fatores`, `atividades` e qualquer menção a peças. O modelo não antepõe "Id."; o script exige `id_nomeacao` iniciado por "Id. " ou "Evento " e redige "à decisão de Id. …" ou "à decisão do Evento …".
 
 ## 3. Valor-hora (VH)
 - **TJRS (CNJ `.8.21.`): R$ 900,00 — FECONTABIL** (definido pelo perito em 25/11/2026), sem perguntar, salvo outro valor informado na proposta em curso:
