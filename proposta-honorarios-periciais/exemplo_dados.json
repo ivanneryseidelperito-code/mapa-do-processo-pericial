@@ -54,5 +54,17 @@
   ],
   "valor_final": null,
   "ressalva_despesas": true,
-  "prazo_dias": 30
+  "prazo_dias": 30,
+  "fatores": [
+    {
+      "titulo": "Volume documental",
+      "descricao": "exame de 60 extratos mensais e de dois contratos com aditivos, que exigem conciliação prévia;"
+    },
+    {
+      "titulo": "Quesitos",
+      "descricao": "18 quesitos formulados pelas partes, que exigem resposta individualizada e fundamentada."
+    }
+  ],
+  "resp_custeio": "do Réu, responsável pelo custeio da prova, conforme decisão de Id. 000000000,",
+  "pedido_mp": false
 }

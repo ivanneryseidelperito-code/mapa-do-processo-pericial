@@ -11,6 +11,9 @@ Campos do JSON (ver exemplo_dados.json):
   prazo_dias (prazo estimado para o laudo, em dias)
   valor_final (opcional; gera a linha Desconto/arredondamento)
   ressalva_despesas (bool; padrão true)
+  fatores [{titulo, descricao}]                    -> obrigatório (>= 2): fatores de complexidade do caso concreto (alíneas a), b)...)
+  resp_custeio (parte que deposita; padrão = "da parte responsável pelo custeio, na forma definida por Vossa Excelência")
+  pedido_mp (bool; padrão false) -> acrescenta pedido de intimação do Ministério Público (art. 178 do CPC)
 """
 import sys, os, json, re, zipfile, copy, datetime
 from decimal import Decimal, ROUND_HALF_UP
@@ -104,6 +107,10 @@ def main():
     if desconto < 0:
         sys.exit("ERRO: valor_final superior ao subtotal calculado (%s)." % brl(subtotal))
     data = dados.get("data") or data_extenso(datetime.date.today())
+    fatores = dados.get("fatores") or []
+    if len(fatores) < 2 or any(not (f.get("titulo") and f.get("descricao")) for f in fatores):
+        sys.exit("ERRO: informe ao menos 2 fatores de complexidade do caso concreto (campo fatores: titulo e descricao).")
+    mp = bool(dados.get("pedido_mp"))
 
     mapa = {
         "JUIZO": dados["juizo"], "CIDADE": dados["cidade"], "PROCESSO": dados["processo"],
@@ -116,6 +123,10 @@ def main():
         "SUBTOTAL": brl(subtotal), "DESCONTO": brl(desconto), "DATA": data,
         "PRAZO_DIAS": str(dados.get("prazo_dias") or "[A CONFIRMAR]"),
         "RESSALVA_DESPESAS": RESSALVA if dados.get("ressalva_despesas", True) else "",
+        "FATORES_INTRO": "Os fatores acima se materializam, no caso concreto, nos seguintes aspectos:",
+        "RESP_CUSTEIO": dados.get("resp_custeio") or "da parte responsável pelo custeio, na forma definida por Vossa Excelência",
+        "FIM_PRAZO": ";" if mp else ".",
+        "PEDIDO_MP": "A intimação do Ministério Público, nos termos do art. 178 do CPC." if mp else "",
     }
 
     z = zipfile.ZipFile(modelo); parts = {n: z.read(n) for n in z.namelist()}
@@ -146,6 +157,19 @@ def main():
                 b = copy.deepcopy(blank); ant.addnext(b); ant = b
             ant.addnext(novo); ant = novo
         proto.getparent().remove(proto)
+    # fatores de complexidade do caso: um parágrafo por fator (alínea + título em negrito + descrição)
+    for proto in [p for p in doc.iter(q("p")) if "{{FAT_TITULO}}" in "".join(t.text or "" for t in p.iter(q("t")))]:
+        ant = proto
+        for n, f in enumerate(fatores):
+            novo = copy.deepcopy(proto)
+            sub_tokens_xml(novo, {"FAT_TITULO": "%s) %s:" % ("abcdefghijklmnopqrstuvwxyz"[n], f["titulo"].strip().rstrip(":")),
+                                  "FAT_DESC": f["descricao"].strip()})
+            ant.addnext(novo); ant = novo
+        proto.getparent().remove(proto)
+    # pedido opcional do Ministério Público
+    if not mp:
+        for p in [p for p in doc.iter(q("p")) if "{{PEDIDO_MP}}" in "".join(t.text or "" for t in p.iter(q("t")))]:
+            p.getparent().remove(p)
     sub_tokens_xml(doc, mapa)
     parts["word/document.xml"] = etree.tostring(doc, xml_declaration=True, encoding="UTF-8", standalone=True)
     fn = etree.fromstring(parts["word/footnotes.xml"]); sub_tokens_xml(fn, mapa)
