@@ -24,7 +24,8 @@ python3 /tmp/mpp/proposta-honorarios-periciais/scripts/gerar_proposta.py dados.j
 - Novo layout do perito: gerar modelo com os mesmos marcadores `{{...}}`, substituir no repositório e registrar em `APRENDIZADO.md`.
 
 ## 2. Contexto — campos do JSON (extrair do mapa)
-`juizo`, `cidade`, `processo`, `parte1_qualif`/`parte1_nome`, `parte2_qualif`/`parte2_nome`, `id_nomeacao` (Id. e página), `objeto` (complemento de "aspectos técnicos relativos a …"), `cpf` (só se informado; senão `[CPF]`), `prazo_dias` (compatível com as horas; senão `[A CONFIRMAR]`), `data` (opcional), `vh` (§3), `etapas` (§4), `valor_final` (opcional). Exemplo: `exemplo_dados.json`.
+`juizo` (sem "da Comarca" — o modelo acrescenta "da Comarca de {cidade}"), `cidade`, `processo`, `parte1_qualif`/`parte1_nome`, `parte2_qualif`/`parte2_nome`, `id_nomeacao` (nº do Id. e evento/página — o modelo já antepõe "Id."), `objeto` (complemento de "aspectos técnicos relativos a …", sem artigo inicial; o modelo acrescenta a cláusula de limites do CPC 473 §2º), `cpf` (só se informado ou constante dos autos; senão `[CPF]`), `prazo_dias` (compatível com as horas; senão `[A CONFIRMAR]`), `data` (opcional), `vh` (§3), `etapas` (§4), `fatores` (§4-A), `resp_custeio` (iniciar por "do/da": parte que deposita e Id. da decisão que a fixou; padrão = "da parte responsável pelo custeio, na forma definida por Vossa Excelência"), `pedido_mp` (true em família, interdição/curatela, interesse de incapaz — CPC 178), `valor_final` (opcional). Exemplo: `exemplo_dados.json`.
+Cláusulas fixas do modelo (não repetir no JSON): currículo e contatos (CPC 465 §2º II–III) — juntar o currículo com comprovação de especialização à petição; limites da perícia (CPC 473 §2º); premissa documental e complementação por ampliação do escopo (itens 34 e 37).
 Dimensionamento: nº de folhas, quesitos (juízo/autor/réu), meses do período, contratos/competências, documentos faltantes, diligências externas, justiça gratuita.
 
 ## 3. Valor-hora (VH)
@@ -46,6 +47,9 @@ Horas = base + acréscimos (parâmetros calibráveis, não normativos):
 | E6 Revisão técnica | 2 | +10% de (E3+E4+E5) |
 | E7 Esclarecimentos (CPC 477 §2º) — reserva | 3 | +1 h se quesitos > 20 |
 
+### 4-A. Fatores de complexidade do caso (obrigatório, ≥ 2)
+`fatores`: `[{titulo, descricao}]` → alíneas a), b)… após os 17 fatores do item 32 ("Os fatores acima se materializam, no caso concreto, …"). Cada descrição: 1 frase impessoal com dado quantificado dos autos (período, nº de documentos/contas/contratos, padrões monetários, legibilidade, segregações, nº de quesitos), terminada em ";" (última em "."). Devem justificar as horas e o FC; o script recusa menos de 2.
+
 Fator de complexidade FC (item 32): 1,00 | 1,15 | 1,30 | 1,50. Horas × FC, arredondar a 0,5 h. Etapa com 0 h é omitida (renumeração automática).
 Cada etapa → `{descricao, horas, atividades}`; o script gera o parágrafo de planejamento e a linha do quadro, na mesma ordem.
 `atividades`: 1–2 frases impessoais, específicas do caso (documentos, período, contratos, critérios, quesitos), adaptando a base:
@@ -61,12 +65,13 @@ Justiça gratuita: limites da Res. CNJ 232/2016 (estadual), Res. CJF 305/2014 (f
 ATJ/ATE: mesmo modelo, com `[A CONFIRMAR]` nas seções I e III (contrato de serviços — item 36).
 
 ## 5. Checagem
-- O script valida VH com fonte, marcadores vazios, subtotal ≥ valor final e extenso; não refazer contas.
+- O script valida VH com fonte, ≥ 2 fatores, marcadores vazios, subtotal ≥ valor final e extenso; não refazer contas.
+- Coerência obrigatória: total de horas do texto = quadro; numeração sequencial das etapas; revisão e esclarecimentos em etapas separadas (CPC 477 §2º).
 - `soffice --headless --convert-to pdf` e inspecionar a página 1 e a tabela (quebras, alinhamentos, local/data).
 - Citar a NBC PP 01 (R2) de 20/02/2025 (DOU 14/03/2025). Listar no resumo todo `[A CONFIRMAR]`/`[CPF]`.
 
 ## 6. Entrega
-SendUserFile com o .docx. No chat, só: horas por etapa, FC, VH + fonte, subtotal, desconto, total, prazo, pendências e o lembrete da Certidão de Regularidade Profissional atualizada (item 5).
+SendUserFile com o .docx. No chat, só: horas por etapa, FC, VH + fonte, subtotal, desconto, total, prazo, pendências e o lembrete dos anexos: Certidão de Regularidade Profissional atualizada (item 5) e currículo com comprovação de especialização (CPC 465 §2º II).
 
 ## 7. Autoaprendizado
 Quando o perito criticar, corrigir ou informar resultado ("o juiz reduziu", "gastei 30 h"):
