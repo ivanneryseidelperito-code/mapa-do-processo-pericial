@@ -1,4 +1,4 @@
-# Registro de Aprendizado — modelos-documentos-periciais
+# Registro de Aprendizado — modelo-de-documentos-periciais
 
 Histórico das regras incorporadas à SKILL.md e ao script. Não é carregado nas execuções; consultar só ao revisar a skill.
 
@@ -14,3 +14,4 @@ Formato: `RA-nn | data | natureza | crítica | regra adotada | seção/arquivo a
 - RA-08 | 05/12/2026 | geral (adequação ao CPC) | pedido previa só intimação de parte | pedido distingue parte (CPC 396), terceiro (CPC 380 II e 401) e repartição pública (CPC 438); relata termo não atendido (itens 22 e 30 da NBC TP 01 (R2)); prorrogação do prazo do laudo opcional (CPC 476); sem pedido de sanção à parte, em respeito à imparcialidade | script, SKILL.md §2-3
 - RA-09 | 05/12/2026 | geral | modelos arquivados continham nº de processo, partes, documentos e dados de outro perito, remetendo a outros autos | modelos convertidos em formulários com campos "[...]" indicativos do conteúdo; termo original de terceiro substituído por modelo em branco no layout do perito; metadados com campos; exemplos com dados fictícios; script acusa campo remanescente | modelo/, exemplos/, script, SKILL.md §1
 - RA-10 | 05/12/2026 | geral | quadros de identificação dos autos divergentes entre termo e pedido | quadro único nos dois documentos: Processo → Ação (classe) → Juízo (só no termo) → partes com menu suspenso de qualificação (mantido no documento gerado; opções femininas e de mandado de segurança acrescentadas) | modelo/, script, SKILL.md §3
+- RA-11 | 05/12/2026 | geral | nome interno divergente da pasta do repositório | skill renomeada para modelo-de-documentos-periciais (pasta, nome e alvo do autoaprendizado) | SKILL.md

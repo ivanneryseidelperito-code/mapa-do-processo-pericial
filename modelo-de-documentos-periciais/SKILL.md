@@ -1,5 +1,5 @@
 ---
-name: modelos-documentos-periciais
+name: modelo-de-documentos-periciais
 description: Gera termo de diligência (NBC TP 01 (R2), itens 19-30) ou pedido de documentos ao Juízo (CPC 396, 401, 438, 473 §3º, 476) em Word, no layout do perito. Usar quando pedirem documentos faltantes para a perícia.
 ---
 
@@ -50,4 +50,4 @@ Exemplos: `exemplos/pedido.json`, `exemplos/termo.json`.
 SendUserFile com o .docx. No chat: tipo, destinatário, nº de itens por parte, prazo e pendências `[A CONFIRMAR]`.
 
 ## 6. Autoaprendizado
-Crítica ou correção do perito: (1) corrigir JSON e regerar; (2) converter em regra curta e geral, indicando a seção; (3) `propose_skills` (kind: improvement, target: modelos-documentos-periciais); causa no script → corrigir e testar; (4) registrar em `APRENDIZADO.md`, sem dados das partes; (5) sincronizar com o GitHub se o perito pedir. Não vira regra: dado do caso ou instrução pontual.
+Crítica ou correção do perito: (1) corrigir JSON e regerar; (2) converter em regra curta e geral, indicando a seção; (3) `propose_skills` (kind: improvement, target: modelo-de-documentos-periciais); causa no script → corrigir e testar; (4) registrar em `APRENDIZADO.md`, sem dados das partes; (5) sincronizar com o GitHub se o perito pedir. Não vira regra: dado do caso ou instrução pontual.
