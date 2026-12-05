@@ -1,0 +1,37 @@
+{
+ "tipo": "pedido",
+ "processo": "0000000-00.2026.8.21.0001",
+ "juizo": "1ª Vara Cível da Comarca de Porto Alegre",
+ "partes": [
+  {
+   "rotulo": "Exequente:",
+   "nome": "NOME DA PARTE EXEQUENTE"
+  },
+  {
+   "rotulo": "Executado:",
+   "nome": "NOME DA PARTE EXECUTADA"
+  }
+ ],
+ "destinatario_tipo": "parte",
+ "parte_intimada": "o Executado",
+ "prazo_dias": 15,
+ "termo_anterior": {
+  "data": "01/11/2026",
+  "referencia": "Evento 00, OUT1",
+  "prazo_final": "16/11/2026"
+ },
+ "documentos": [
+  {
+   "documento": "Contrato nº 000000, completo",
+   "quesito": "quesito 1 do Exequente"
+  },
+  {
+   "documento": "Demonstrativo das prestações pagas",
+   "periodo": "01/2021 a 12/2024"
+  }
+ ],
+ "prorrogacao": true,
+ "cidade": "Porto Alegre",
+ "data": "05/12/2026",
+ "acao": "Cumprimento de Sentença"
+}

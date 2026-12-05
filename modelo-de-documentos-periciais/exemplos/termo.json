@@ -1,0 +1,45 @@
+{
+ "tipo": "termo",
+ "numero": "01/2026",
+ "processo": "0000000-00.2026.8.21.0001",
+ "juizo": "1ª Vara Cível do Foro Central da Comarca de Porto Alegre",
+ "acao": "Revisional de Contrato Bancário",
+ "partes": [
+  {
+   "rotulo": "Autora:",
+   "nome": "NOME DA PARTE AUTORA"
+  },
+  {
+   "rotulo": "Réu:",
+   "nome": "NOME DA PARTE RÉ"
+  }
+ ],
+ "prazo_data": "22/12/2026",
+ "prazo_hora": "18h",
+ "reuniao_tecnica": "02/12/2026",
+ "grupos": [
+  {
+   "titulo": "Da parte autora",
+   "documentos": [
+    {
+     "documento": "Contracheques",
+     "periodo": "01/2020 a 12/2024",
+     "quesito": "quesito 4 da Autora"
+    },
+    "Extratos bancários da conta de crédito do empréstimo"
+   ]
+  },
+  {
+   "titulo": "Da parte ré",
+   "documentos": [
+    "Contrato nº 000000, completo, com o respectivo Custo Efetivo Total",
+    {
+     "documento": "Demonstrativo de evolução do saldo devedor",
+     "periodo": "01/2020 até a data do demonstrativo"
+    }
+   ]
+  }
+ ],
+ "cidade": "Porto Alegre",
+ "data": "05/12/2026"
+}

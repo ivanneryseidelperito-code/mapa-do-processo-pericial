@@ -25,3 +25,7 @@ Skill "Proposta de Honorários Periciais" (método CLARA — fase 1), acionada a
 ```
 python3 proposta-honorarios-periciais/scripts/gerar_proposta.py dados.json Proposta.docx
 ```
+
+## modelo-de-documentos-periciais
+
+Skill "Modelos de Documentos Periciais" (método CLARA — diligências): termo de diligência (NBC TP 01 (R2), item 23) e pedido de documentos ao Juízo (CPC 396, 401, 438, 473 §3º e 476), no layout tipográfico do perito. Modelos em branco, com campos indicativos e sem dados de outros autos. Detalhes em `modelo-de-documentos-periciais/README.md`.
